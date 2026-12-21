@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>прислушайся</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap');
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100svh; background: #000; color: #f5f2ed;
+      display: grid; place-items: center; overflow: hidden;
+      font-family: Georgia, serif;
+    }
+    main { text-align: center; padding: 2rem; }
+    h1 {
+      margin: 0; font-family: 'UnifrakturMaguntia', 'Old English Text MT', fantasy;
+      font-size: clamp(4rem, 13vw, 10rem); font-weight: 400;
+      letter-spacing: .025em; line-height: 1;
+      text-shadow: 0 0 18px rgba(255,255,255,.13), 0 0 55px rgba(255,255,255,.08);
+      animation: breathe 5s ease-in-out infinite;
+    }
+    .hint {
+      margin-top: 2rem; color: #777; font: 10px/1.5 Georgia, serif;
+      letter-spacing: .32em; text-transform: uppercase;
+      transition: opacity .6s ease;
+    }
+    button {
+      margin-top: 1.5rem; border: 1px solid #444; background: transparent;
+      color: #aaa; padding: .65rem 1.2rem; cursor: pointer;
+      letter-spacing: .18em; font: 10px Georgia, serif;
+      text-transform: uppercase; transition: .25s;
+    }
+    button:hover { color: white; border-color: #aaa; }
+    @keyframes breathe {
+      0%,100% { opacity: .88; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.012); }
+    }
+    @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>прислушайся</h1>
+    <p class="hint" id="hint">нажми, чтобы услышать</p>
+    <button id="toggle" type="button">включить звук</button>
+    <audio id="audio" src="audio.mp3" loop preload="auto"></audio>
+  </main>
+  <script>
+    const audio = document.getElementById('audio');
+    const button = document.getElementById('toggle');
+    const hint = document.getElementById('hint');
+    async function toggleAudio() {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          button.textContent = 'выключить звук';
+          hint.textContent = 'слушай внимательно';
+        } catch (e) {
+          hint.textContent = 'не удалось запустить звук — попробуй ещё раз';
+        }
+      } else {
+        audio.pause();
+        button.textContent = 'включить звук';
+        hint.textContent = 'тишина';
+      }
+    }
+    button.addEventListener('click', toggleAudio);
+    document.querySelector('main').addEventListener('click', (event) => {
+      if (event.target === document.querySelector('main') || event.target.tagName === 'H1') {
+        if (audio.paused) toggleAudio();
+      }
+    });
+  </script>
+</body>
+</html>
